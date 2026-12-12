@@ -41,7 +41,7 @@ public class Login extends JFrame implements ActionListener // help build pages/
 
         JLabel pin = new JLabel("PIN:");
         pin.setFont(new Font("Osward" , Font.BOLD , 38));
-        pin.setBounds(225 , 250 , 400 , 40);
+        pin.setBounds(240 , 250 , 400 , 40);
         add(pin);
 
         pintext = new JPasswordField();
