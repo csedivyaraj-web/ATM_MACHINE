@@ -84,7 +84,10 @@ public class Login extends JFrame implements ActionListener // help build pages/
         {}
 
         else if(var1.getSource() == signup)
-        {}
+        {
+            setVisible(false);
+            new SignupOne().setVisible(true);
+        }
     }
 
 

@@ -1,22 +1,26 @@
 package bank.management.system;
 
-import jdk.jshell.execution.Util;
-
 import javax.swing.*;
 import java.awt.*;
+import java.sql.PreparedStatement;
 import java.util.*;
-import java.util.jar.JarEntry;
-
+import java.awt.event.*;
 import com.toedter.calendar.JDateChooser;
 
-public class SignupOne extends JFrame {
+public class SignupOne extends JFrame implements ActionListener {
+
+    long random;
+    JTextField nametext , fnametext , emailtext , adrtext , citytext , sttext , pintext;
+    JDateChooser dateChooser;
+    JButton next;
+    JRadioButton male,female,married,unmarried,other;
 
     SignupOne()
     {
         setLayout(null);
 
         Random ran = new Random();
-        long random = Math.abs(ran.nextLong()%9000L + 1000L);
+        random = Math.abs(ran.nextLong()%9000L + 1000L);
 
         JLabel formno = new JLabel("APPLICATION FORM NO. " + random);
         formno.setFont(new Font(Font.DIALOG, Font.BOLD, 32));
@@ -38,7 +42,7 @@ public class SignupOne extends JFrame {
         name.setBounds(100, 140, 220, 30);
         add(name);
 
-        JTextField nametext = new JTextField();
+        nametext = new JTextField();
         nametext.setFont(new Font(Font.DIALOG, Font.PLAIN, 18));
         nametext.setBounds(300 , 140 , 400 , 30);
         add(nametext);
@@ -49,7 +53,7 @@ public class SignupOne extends JFrame {
         fname.setBounds(100, 188, 220, 30);
         add(fname);
 
-        JTextField fnametext = new JTextField();
+        fnametext = new JTextField();
         fnametext.setFont(new Font(Font.DIALOG, Font.PLAIN, 18));
         fnametext.setBounds(300 , 188 , 400 , 30);
         add(fnametext);
@@ -60,7 +64,7 @@ public class SignupOne extends JFrame {
         dob.setBounds(100, 236, 220, 30);
         add(dob);
 
-        JDateChooser dateChooser= new JDateChooser();
+        dateChooser= new JDateChooser();
         dateChooser.setBounds(300,236,250,30);
         dateChooser.setForeground(new Color(105,105,105));
         dateChooser.setFont(new Font(Font.DIALOG, Font.PLAIN, 18));
@@ -72,11 +76,11 @@ public class SignupOne extends JFrame {
         gender.setBounds(100, 284, 220, 30);
         add(gender);
 
-        JRadioButton male = new JRadioButton("MALE");
+        male = new JRadioButton("MALE");
         male.setBounds(300 , 284 , 100 , 30);
         add(male);
 
-        JRadioButton female = new JRadioButton("FEMALE");
+        female = new JRadioButton("FEMALE");
         female.setBounds(390 , 284 , 100 , 30);
         add(female);
 
@@ -90,7 +94,7 @@ public class SignupOne extends JFrame {
         email.setBounds(100, 332, 220, 30);
         add(email);
 
-        JTextField emailtext = new JTextField();
+        emailtext = new JTextField();
         emailtext.setFont(new Font(Font.DIALOG, Font.PLAIN, 18));
         emailtext.setBounds(300 , 332 , 400 , 30);
         add(emailtext);
@@ -101,15 +105,15 @@ public class SignupOne extends JFrame {
         marital.setBounds(100, 380, 220, 30);
         add(marital);
 
-        JRadioButton married = new JRadioButton("MARRIED");
+        married = new JRadioButton("MARRIED");
         married.setBounds(300 , 380 , 100 , 30);
         add(married);
 
-        JRadioButton unmarried = new JRadioButton("UNMARRIED");
+        unmarried = new JRadioButton("UNMARRIED");
         unmarried.setBounds(400 , 380 , 120 , 30);
         add(unmarried);
 
-        JRadioButton other = new JRadioButton("OTHER");
+        other = new JRadioButton("OTHER");
         other.setBounds(520, 380 , 100 , 30);
         add(other);
 
@@ -125,7 +129,7 @@ public class SignupOne extends JFrame {
         address.setBounds(100, 428, 220, 30);
         add(address);
 
-        JTextField adrtext = new JTextField();
+        adrtext = new JTextField();
         adrtext.setFont(new Font(Font.DIALOG, Font.PLAIN, 18));
         adrtext.setBounds(300 , 428 , 400 , 30);
         add(adrtext);
@@ -136,7 +140,7 @@ public class SignupOne extends JFrame {
         city.setBounds(100, 476, 220, 30);
         add(city);
 
-        JTextField citytext = new JTextField();
+        citytext = new JTextField();
         citytext.setFont(new Font(Font.DIALOG, Font.PLAIN, 18));
         citytext.setBounds(300 , 476 , 400 , 30);
         add(citytext);
@@ -147,7 +151,7 @@ public class SignupOne extends JFrame {
         state.setBounds(100, 524, 220, 30);
         add(state);
 
-        JTextField sttext = new JTextField();
+        sttext = new JTextField();
         sttext.setFont(new Font(Font.DIALOG, Font.PLAIN, 18));
         sttext.setBounds(300 , 524 , 400 , 30);
         add(sttext);
@@ -158,14 +162,15 @@ public class SignupOne extends JFrame {
         pincode.setBounds(100, 570, 220, 30);
         add(pincode);
 
-        JTextField pintext = new JTextField();
+        pintext = new JTextField();
         pintext.setFont(new Font(Font.DIALOG, Font.PLAIN, 18));
         pintext.setBounds(300 , 570 , 400 , 30);
         add(pintext);
 
-        JButton next = new JButton("NEXT");
+        next = new JButton("NEXT");
         next.setFont(new Font(Font.DIALOG, Font.BOLD, 22));
         next.setBounds(600 , 650 , 100 , 40);
+        next.addActionListener(this);
         add(next);
 
         getContentPane().setBackground(Color.WHITE);
@@ -173,6 +178,90 @@ public class SignupOne extends JFrame {
         setSize(850,800);
         setLocation(350,10);
         setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e)
+    {
+        String formno = "" + random;//before every number, if you give an empty string and concat them, it converts into a string.
+        String name = nametext.getText();//gtetext = takes out val from textfield
+        String fname = fnametext.getText();
+        String dob = ((JTextField) dateChooser.getDateEditor().getUiComponent()).getText();
+
+        String gender = null;
+        if (male.isSelected())
+            gender = "male";
+        else if (female.isSelected())    // <-- check female explicitly
+            gender = "female";
+
+        String email = emailtext.getText();
+
+        String marital = null;
+        if (married.isSelected())
+            marital = "married";
+        else if (unmarried.isSelected())
+            marital = "unmarried";
+        else if (other.isSelected())     // <-- check other explicitly
+            marital = "other";
+
+        String address = adrtext.getText();
+        String city = citytext.getText();
+        String pin = pintext.getText();
+        String state = sttext.getText();
+
+        //making hit in DB
+        try {
+            if (name.equals(""))
+                JOptionPane.showMessageDialog(null, "NAME required");
+            else if (fname.equals(""))
+                JOptionPane.showMessageDialog(null, "FATHER'S NAME required");
+            else if (dob.equals(""))
+                JOptionPane.showMessageDialog(null, "DATE OF BIRTH required");
+            else if (dateChooser.getDate() == null)   // text is there but it is not a valid date
+                JOptionPane.showMessageDialog(null, "DATE OF BIRTH is not a valid date");
+            else if (gender == null)
+                JOptionPane.showMessageDialog(null, "GENDER required");
+            else if (email.equals(""))
+                JOptionPane.showMessageDialog(null, "EMAIL required");
+            else if (marital == null)
+                JOptionPane.showMessageDialog(null, "MARITAL STATUS required");
+            else if (address.equals(""))
+                JOptionPane.showMessageDialog(null, "ADDRESS required");
+            else if (city.equals(""))
+                JOptionPane.showMessageDialog(null, "CITY required");
+            else if (state.equals(""))
+                JOptionPane.showMessageDialog(null, "STATE required");
+            else if (pin.equals(""))
+                JOptionPane.showMessageDialog(null, "PINCODE required");
+            else {
+                // all fields are filled -> DB insert + next page will go here later
+                Conn conn = new Conn();
+
+                //DML cmd
+                String query = "INSERT INTO signup VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                PreparedStatement ps = conn.c.prepareStatement(query);
+                ps.setString(1,formno);
+                ps.setString(2,name);
+                ps.setString(3,fname);
+                ps.setString(4,dob);
+                ps.setString(5, gender);
+                ps.setString(6, email);
+                ps.setString(7, marital);
+                ps.setString(8, address);
+                ps.setString(9, city);
+                ps.setString(10, pin);
+                ps.setString(11, state);
+
+                ps.executeUpdate();
+                ps.close();
+                conn.close();
+            }
+        }
+        catch (Exception a)
+        {
+            a.printStackTrace();
+            JOptionPane.showMessageDialog(null, "Error: " + a);
+        }
+
     }
 
     public static void main(String[] args)
