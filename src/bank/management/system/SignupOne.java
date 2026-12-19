@@ -254,6 +254,9 @@ public class SignupOne extends JFrame implements ActionListener {
                 ps.executeUpdate();
                 ps.close();
                 conn.close();
+
+                setVisible(false);
+                new SignupTwo();
             }
         }
         catch (Exception a)
